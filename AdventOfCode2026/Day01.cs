@@ -1,4 +1,5 @@
-﻿using AoCHelper;
+﻿using System.Reflection.Metadata;
+using AoCHelper;
 
 namespace AdventOfCode2026;
 
@@ -20,12 +21,53 @@ public class Day01 : BaseDay
 
     public ValueTask<string> SolveFirstPart(string[] input)
     {
-        return ValueTask.FromResult("0");
+        var dict = CreateDictionary(input);
+        var ordered = dict.OrderByDescending(x => x.Value).Take(3).ToList();
+
+        var total = 0;
+        foreach (var keyValuePair in ordered)
+        {
+            if (total == 0)
+            {
+                total = int.Parse(keyValuePair.Key);
+                continue;
+            }
+            total *=  int.Parse(keyValuePair.Key);
+        }
+        return ValueTask.FromResult($"{total}");
     }
 
 
     public ValueTask<string> SolveSecondPart(string[] input)
     {
-        return ValueTask.FromResult("0");
+        var dict = CreateDictionary(input);
+        var ordered = dict.OrderByDescending(x => x.Value).TakeLast(3).ToList();
+
+        var total = 0;
+        foreach (var keyValuePair in ordered)
+        {
+            if (total == 0)
+            {
+                total = int.Parse(keyValuePair.Key);
+                continue;
+            }
+            total *=  int.Parse(keyValuePair.Key);
+        }
+        return ValueTask.FromResult($"{total}");
+    }
+
+    private Dictionary<string, int> CreateDictionary(string[] input)
+    {
+        var dict = new Dictionary<string, int>();
+
+        for (int i = 0; i < input.Length; i++)
+        {
+            if (dict.ContainsKey(input[i]))
+                dict[input[i]]++;
+            else
+                dict.Add(input[i], 1);
+        }
+
+        return dict;
     }
 }
