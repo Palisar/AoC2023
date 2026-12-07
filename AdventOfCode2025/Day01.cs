@@ -1,6 +1,6 @@
 ﻿using AoCHelper;
 
-namespace AdventOfCode;
+namespace AdventOfCode2025;
 
 public class Day01 : BaseDay
 {
@@ -20,12 +20,75 @@ public class Day01 : BaseDay
 
     public ValueTask<string> SolveFirstPart(string[] input)
     {
-      return ValueTask.FromResult("0");
+        var safe = new Safe();
+        var zeroCount = 0;
+        for (var i = 0; i < input.Length; i++)
+        {
+            if (input[i].StartsWith("L"))
+            {
+                var dial = int.Parse(input[i].TrimStart('L'));
+                safe.RotateLeft(dial);
+            }
+            else if (input[i].StartsWith("R"))
+            {
+                var dial = int.Parse(input[i].TrimStart('R'));
+                safe.RotateRight(dial);
+            }
+
+            if (safe.Dial == 0)
+                zeroCount++;
+        }
+
+        return ValueTask.FromResult($"{zeroCount}");
     }
 
 
     public ValueTask<string> SolveSecondPart(string[] input)
     {
-        return ValueTask.FromResult("0");
+        var safe = new Safe();
+        var zeroCount = 0;
+        for (var i = 0; i < input.Length; i++)
+        {
+            if (input[i].StartsWith("L"))
+            {
+                var dial = int.Parse(input[i].TrimStart('L'));
+                safe.RotateLeft(dial);
+            }
+            else if (input[i].StartsWith("R"))
+            {
+                var dial = int.Parse(input[i].TrimStart('R'));
+                safe.RotateRight(dial);
+            }
+        }
+
+        return ValueTask.FromResult($"{safe.ZeroClicks}");
+    }
+
+    public class Safe
+    {
+        public int Dial { get; set; } = 50;
+        public int ZeroClicks { get; set; } = 0;
+
+        public void RotateLeft(int steps)
+        {
+            Dial -= steps;
+            while (Dial < 0)
+            {
+                Dial += 100;
+                ZeroClicks++;
+            }
+
+            Dial = Dial == 100 ? 0 : Dial;
+        }
+
+        public void RotateRight(int steps)
+        {
+            Dial += steps;
+            while (Dial > 99)
+            {
+                Dial -= 100;
+                ZeroClicks++;
+            }
+        }
     }
 }

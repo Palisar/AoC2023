@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode2024", "AdventO
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode2025", "AdventOfCode2025\AdventOfCode2025.csproj", "{102260F3-2797-45B0-913D-0FB92B22118D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode2026", "AdventOfCode2026\AdventOfCode2026.csproj", "{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -71,6 +73,18 @@ Global
 		{102260F3-2797-45B0-913D-0FB92B22118D}.Release|x64.Build.0 = Release|Any CPU
 		{102260F3-2797-45B0-913D-0FB92B22118D}.Release|x86.ActiveCfg = Release|Any CPU
 		{102260F3-2797-45B0-913D-0FB92B22118D}.Release|x86.Build.0 = Release|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Debug|x64.Build.0 = Debug|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Debug|x86.Build.0 = Debug|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Release|x64.ActiveCfg = Release|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Release|x64.Build.0 = Release|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Release|x86.ActiveCfg = Release|Any CPU
+		{FB170C67-DC1F-4430-9F28-1CD22D4F7A95}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
